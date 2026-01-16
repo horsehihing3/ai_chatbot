@@ -1,0 +1,70 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-chatbot-platform
+  
+  # H2 인메모리 데이터베이스
+  datasource:
+    url: jdbc:h2:mem:chatbotdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # H2 Console (개발용)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # SQL 초기화
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      encoding: UTF-8
+
+  # Encoding
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  
+  # Google SMTP 설정
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: horsehihing3@gmail.com   # 구글 이메일 입력
+    password: kiyo hzpt wyjr fiku               # 앱 비밀번호 입력 (일반 비밀번호 아님)
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# MyBatis 설정
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.hdec.ai.chatbot.model
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 로깅
+logging:
+  level:
+    com.hdec.ai.chatbot: DEBUG
+    org.mybatis: DEBUG
+
+# AI 설정 (Gemini API)
+ai:
+  gemini:
+    enabled: true
+    api-key: AIzaSyBj_dqSWTXLl8E4krQO5FqObFYsKweZNuQ
